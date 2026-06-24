@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milo y el arcoíris de las emociones</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app" id="app" aria-labelledby="appTitle">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🌈</span>
+        <div>
+          <h1 id="appTitle">Milo y el arcoíris de las emociones</h1>
+          <p id="sceneKicker">Cuento interactivo</p>
+        </div>
+      </div>
+
+      <div class="star-strip" id="starStrip" aria-label="Estrellas conseguidas: 0 de 6">
+        <span aria-hidden="true">☆</span>
+        <span aria-hidden="true">☆</span>
+        <span aria-hidden="true">☆</span>
+        <span aria-hidden="true">☆</span>
+        <span aria-hidden="true">☆</span>
+        <span aria-hidden="true">☆</span>
+      </div>
+    </header>
+
+    <section class="viewer" aria-label="Escena animada del cuento">
+      <div class="progress-wrap" aria-label="Progreso del cuento">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span id="progressLabel">Escena 1 de 6</span>
+      </div>
+
+      <div class="stage-shell">
+        <svg
+          class="scene-art"
+          id="sceneArt"
+          viewBox="0 0 1280 720"
+          preserveAspectRatio="xMidYMid slice"
+          role="img"
+          aria-labelledby="sceneTitle sceneDesc"
+          focusable="false"
+        >
+          <title id="sceneTitle">Milo en una habitación tranquila</title>
+          <desc id="sceneDesc">Milo, un monstruo pequeño y amable, aparece en una escena infantil.</desc>
+        </svg>
+
+        <div class="subtitle" id="subtitle" aria-live="polite">
+          Preparando el cuento de Milo.
+        </div>
+
+        <div class="start-panel" id="startPanel" role="dialog" aria-labelledby="startTitle" aria-modal="true">
+          <div class="start-card">
+            <div class="start-milo" aria-hidden="true">
+              <svg viewBox="0 0 220 190" role="img" aria-label="Milo saluda">
+                <ellipse cx="110" cy="112" rx="70" ry="58" fill="#58c9d4" />
+                <path d="M58 68 C42 36 68 26 82 51" fill="#8bd86f" />
+                <path d="M162 68 C178 36 152 26 138 51" fill="#8bd86f" />
+                <circle cx="82" cy="104" r="14" fill="#ffffff" />
+                <circle cx="138" cy="104" r="14" fill="#ffffff" />
+                <circle cx="86" cy="108" r="6" fill="#25313b" />
+                <circle cx="134" cy="108" r="6" fill="#25313b" />
+                <path d="M78 132 Q110 154 144 132" fill="none" stroke="#25313b" stroke-width="8" stroke-linecap="round" />
+                <circle cx="53" cy="119" r="9" fill="#ff9fb0" opacity=".9" />
+                <circle cx="167" cy="119" r="9" fill="#ff9fb0" opacity=".9" />
+              </svg>
+            </div>
+            <h2 id="startTitle">Vamos a practicar emociones con Milo</h2>
+            <p id="startText">El cuento se guarda temporalmente en este navegador.</p>
+            <button class="primary-action" id="startButton" type="button">Comenzar cuento</button>
+          </div>
+        </div>
+
+        <div class="question-layer" id="questionLayer" role="dialog" aria-labelledby="questionTitle" aria-modal="true" hidden>
+          <div class="question-panel">
+            <div class="question-head">
+              <span class="question-badge" id="questionBadge">Tu turno</span>
+              <button class="icon-button" id="replayQuestionScene" type="button" aria-label="Volver a escuchar la escena" title="Volver a escuchar la escena">↻</button>
+            </div>
+            <h2 id="questionTitle">Pregunta</h2>
+            <p id="questionText"></p>
+            <div class="choices" id="choices" role="group" aria-label="Respuestas"></div>
+            <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+            <div class="question-actions">
+              <button class="secondary-action" id="hearQuestionButton" type="button">🔊 Escuchar pregunta</button>
+              <button class="primary-action" id="continueButton" type="button" hidden>Continuar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="final-layer" id="finalLayer" role="dialog" aria-labelledby="finalTitle" aria-modal="true" hidden>
+          <div class="final-panel">
+            <div class="final-rainbow" aria-hidden="true">🌈</div>
+            <h2 id="finalTitle">Milo completó su arcoíris</h2>
+            <p id="finalScore"></p>
+            <ul class="skills-list" id="skillsList">
+              <li>Reconocer emociones.</li>
+              <li>Identificar señales corporales.</li>
+              <li>Comunicar necesidades.</li>
+              <li>Practicar respiración para volver a la calma.</li>
+              <li>Acompañar a otras personas con empatía.</li>
+              <li>Recordar que todas las emociones son válidas.</li>
+            </ul>
+            <div class="final-actions">
+              <button class="primary-action" id="playAgainButton" type="button">Jugar nuevamente</button>
+              <button class="secondary-action" id="finalFullscreenButton" type="button">⛶ Pantalla completa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="controls" aria-label="Controles del cuento">
+      <button class="control-button" id="playPauseButton" type="button" aria-pressed="false">▶ Reproducir</button>
+      <button class="control-button" id="replayButton" type="button">↻ Repetir escena</button>
+      <button class="control-button" id="narrationButton" type="button" aria-pressed="true">🔊 Narración</button>
+      <button class="control-button" id="musicButton" type="button" aria-pressed="true">♪ Música</button>
+      <button class="control-button" id="soundButton" type="button" aria-pressed="true">✦ Sonidos</button>
+      <button class="control-button" id="textSizeButton" type="button" aria-pressed="false">A+ Texto</button>
+      <button class="control-button" id="motionButton" type="button" aria-pressed="false">◌ Menos movimiento</button>
+      <button class="control-button" id="fullscreenButton" type="button">⛶ Pantalla completa</button>
+    </nav>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
